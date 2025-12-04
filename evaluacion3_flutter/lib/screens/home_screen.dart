@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../providers/auth_provider.dart';
 import 'entregas/entrega_list_screen.dart';
 
@@ -15,11 +14,11 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Paquexpress - Inicio'),
+        title: const Text('SmartDelivery - Inicio'),
         actions: [
           IconButton(
             onPressed: () async {
-              await auth.logout();
+              Provider.of<AuthProvider>(context, listen: false).logout();
             },
             icon: const Icon(Icons.logout),
           ),
@@ -30,17 +29,35 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Bienvenido, $nombre', style: const TextStyle(fontSize: 20)),
-            Text('Email: $email'),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const EntregaListScreen()),
-                );
-              },
-              child: const Text('Ver entregas asignadas'),
+            Center(
+              child: Image.asset(
+                '../../assets/img/inicio.png',
+                height: 150,  
+                fit: BoxFit.contain, // Para que no se recorte
+              ),
+            ),
+            const SizedBox(height: 30),
+            Text('Bienvenido $nombre. Estamos felices de volverte a ver.', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 5),
+            Text('Tu correo asociado: $email', style: TextStyle(color: const Color.fromARGB(255, 22, 41, 212))),
+            
+            const SizedBox(height: 30),
+            SizedBox(
+              width: double.infinity, 
+              child: ElevatedButton.icon(
+                icon: const Icon(Icons.local_shipping), // Un icono queda bonito
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                  textStyle: const TextStyle(fontSize: 18),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const EntregaListScreen()),
+                  );
+                },
+                label: const Text('Entregas Asignadas'),
+              ),
             ),
           ],
         ),

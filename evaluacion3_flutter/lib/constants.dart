@@ -1,4 +1,4 @@
-const String API_BASE_URL = "http://localhost:8000";
+const String API_BASE_URL = "http://127.0.0.1:8000";
 
 /// Rutas de API
 const String AUTH_LOGIN = "/auth/login";

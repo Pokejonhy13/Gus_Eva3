@@ -4,7 +4,7 @@ import os
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "mysql+mysqlconnector://root@localhost:3306/paquexpress_db",
+    "mysql+mysqlconnector://root:""@localhost:3306/smartd",
 )
 
 engine = create_engine(

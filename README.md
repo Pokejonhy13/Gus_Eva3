@@ -33,6 +33,7 @@ Configura la conexión a la BD en `evaluacion3_api/app/database/connection.py` (
 
 ### 2.3. Crear entorno virtual e instalar dependencias
 
+cd evaluacion3
 cd evaluacion3_api
 
 python -m venv venv
@@ -45,7 +46,7 @@ source venv/bin/activate
 
 pip install -r requirements.txt
 
-Archivo `requirements.txt` (incluido en el proyecto):
+El archivo `requirements.txt` (incluido en el proyecto) te va a instalar las siguientes dependencias: 
 
 fastapi
 uvicorn[standard]
@@ -60,7 +61,7 @@ pydantic[email]
 ### 2.4. Ejecutar la API
 
 cd evaluacion3_api
-venv\Scripts\activate # o source venv/bin/activate
+venv\Scripts\activate
 uvicorn main:app --reload
 
 La documentación Swagger queda en:
@@ -77,10 +78,11 @@ Ruta del proyecto Flutter:
 
 ### 3.1. Obtener dependencias
 
+cd evaluacion3
 cd evaluacion3_flutter
 flutter pub get
 
-Asegúrate de que `pubspec.yaml` incluya las dependencias principales (http, provider, geolocator, image_picker, flutter_map, etc.).
+Asegúrate de que `pubspec.yaml` incluya las dependencias principales (http, provider, geolocator, image_picker, flutter_map, etc.), ya las incluye pero corrobora eso. 
 
 ### 3.2. Configurar URL de la API
 
@@ -93,15 +95,14 @@ const String API_BASE_URL = "http://localhost:8000"; // Web / Desktop
 
 ### 3.3. Ejecutar la app
 
-- Para Web:
+- Para escritorio:
 
-flutter run -d chrome
+flutter run
+elije 1 o 2 si quieres que se compile en windows o en web
 
 - Para Android:
 
 flutter run -d emulator-XXXX
-
-(El código soporta tanto Web como móvil.)
 
 ---
 
@@ -109,7 +110,7 @@ flutter run -d emulator-XXXX
 
 Opcionalmente puedes probar la API con Postman:
 
-1. Registrar un agente
+1. Registrar un agente (la app tiene interfaz para registrar, pero es opcional esto)
 
 POST http://localhost:8000/auth/register
 Content-Type: application/json
@@ -123,11 +124,13 @@ Content-Type: application/json
 2. Obtener token de acceso
 
 POST http://localhost:8000/auth/login
+Headers:
 Content-Type: application/x-www-form-urlencoded
 
-username=ivan@gmail.com
-password=ivantaid123
-grant_type=password
+Body (x-www-form-urlencoded)
+username=correo@ejemplo.com
+password=contraseña
+grant_type=cotnraseña (opcional)
 
 
 Respuesta:
@@ -138,12 +141,15 @@ Respuesta:
 }
 
 
-3. Crear un paquete
+3. Crear un paquete (ocuparas el token obtenido en el paso 2)
 
 POST http://localhost:8000/paquetes/
+Headers:
 Authorization: Bearer TU_TOKEN
 Content-Type: application/json
 
+Body (raw, json)
+(Es un ejemplo, puedes crear tu propio paquete)
 {
 "codigo": "PKG-001",
 "descripcion": "Paquete de prueba",
@@ -158,13 +164,14 @@ Content-Type: application/json
 4. Asignar una entrega al agente
 
 POST http://localhost:8000/entregas/
+Headers:
 Authorization: Bearer TU_TOKEN
 Content-Type: application/json
 
 {
-"paquete_id": 1,
-"agente_id": 1,
-"notas": "Entrega de prueba asignada desde Postman"
+"paquete_id": id del paquete,
+"agente_id": id del agente,
+"notas": "Texto de la entrega"
 }
 
 

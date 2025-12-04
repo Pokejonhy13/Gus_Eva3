@@ -75,10 +75,15 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  Future logout() async {
-    await _authService.logout();
+Future logout() async {
+    try {
+      await _authService.logout(); 
+    } catch (e) {
+      print("Error al hacer logout del servicio: $e");
+    }
     _token = null;
     _user = null;
-    notifyListeners();
+    //Avisar al maim para que cambie la pantalla
+    notifyListeners(); 
   }
 }
